@@ -25,6 +25,8 @@ label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 table{width:100%;border-collapse:collapse}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mut);font-weight:600;background:var(--sand)}
 
+.fl{display:flex;gap:10px;margin-top:10px}.fl select{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line,#e6dfd0);border-radius:12px;background:#fff;font:inherit;color:inherit}
+
 .demo-bar{background:var(--ink);color:#e8efe9;text-align:center;font-size:13px;padding:7px 12px}.demo-bar b{color:#FFB199}
 nav.top{position:sticky;top:0;z-index:30;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav.top .wrap{display:flex;align-items:center;gap:16px;height:68px}
@@ -84,7 +86,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
 <main id="v-home"><div class="wrap">
 <section class="hero"><div><span class="chip pri">إيجار بين الناس · مصر</span><h1 style="margin-top:14px">مش لازم تشتري،<br><em>استأجر</em> من جارك.</h1>
 <p class="lead">كاميرا لليوم، دريل لنص ساعة شغل، بدلة لفرح. اختار، احجز بالتاريخ، وفلوسك محفوظة لحد ما المنتج يرجع.</p>
-<div class="sbox"><input id="q" placeholder="ابحث: كاميرا، PS5، دريل..." onkeydown="if(event.key==='Enter')loadItems()"><button class="btn" onclick="loadItems();document.getElementById('list').scrollIntoView()">بحث</button></div><div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn acc" onclick="requireAuth(openAdd)">اعرض منتجك للإيجار</button><span style="color:var(--mut);font-size:14px">صوّره بالموبايل وانشره في دقيقة</span></div></div>
+<div class="sbox"><input id="q" placeholder="ابحث: كاميرا، PS5، دريل..." onkeydown="if(event.key==='Enter')loadItems()"><button class="btn" onclick="loadItems();document.getElementById('list').scrollIntoView()">بحث</button></div><div class="fl"><select id="f-gov" onchange="$('f-area').innerHTML=areaOpts(this.value,'كل المناطق');loadItems()"></select><select id="f-area" onchange="loadItems()"><option value="">كل المناطق</option></select></div><div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn acc" onclick="requireAuth(openAdd)">اعرض منتجك للإيجار</button><span style="color:var(--mut);font-size:14px">صوّره بالموبايل وانشره في دقيقة</span></div></div>
 <div class="mosaic"><div style="background-image:url(https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&auto=format&fit=crop)"><span>كاميرات</span></div><div style="background-image:url(https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=600&auto=format&fit=crop)"><span>جيمنج</span></div><div style="background-image:url(https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&auto=format&fit=crop)"><span>أدوات</span></div><div style="background-image:url(https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&auto=format&fit=crop)"><span>سيارات</span></div></div></section>
 <section class="steps"><div class="step"><b>1</b><h3>اختار واحجز</h3><p>حدد تاريخ البداية وعدد الأيام وهتشوف السعر كامل قبل ما تدفع.</p></div><div class="step"><b>2</b><h3>الفلوس محفوظة</h3><p>المبلغ والتأمين بيتحجزوا في المحفظة ومبيتحولوش للمالك قبل التسليم.</p></div><div class="step"><b>3</b><h3>رجّع واسترد التأمين</h3><p>المالك بيأكد الاستلام، فيوصله مبلغ الإيجار ويرجعلك التأمين.</p></div></section>
 <div class="sec-h" id="list"><h2>المعروض دلوقتي</h2><div class="cats" id="cats"></div></div>
@@ -126,7 +128,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
 
 <div class="modal-bg" id="m-add"><div class="modal"><h2>أضف منتج للإيجار</h2><label>اسم المنتج</label><input id="i-title" maxlength="70" placeholder="مثال: كاميرا Canon R50"><label>التصنيف</label><select id="i-cat"></select>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>سعر اليوم (ج)</label><input id="i-price" type="number" min="10"></div><div><label>تأمين مسترد (ج)</label><input id="i-dep" type="number" min="0" value="0"></div></div>
-<label>المنطقة</label><input id="i-loc" placeholder="المعادي"><label>وصف</label><textarea id="i-desc" rows="3" maxlength="400"></textarea><label>صور المنتج (حتى 4)</label><div class="pick"><label><input type="file" accept="image/*" capture="environment" onchange="addPhotos(this)">التقاط بالكاميرا</label><label><input type="file" accept="image/*" multiple onchange="addPhotos(this)">اختيار من المعرض</label></div><div class="thumbs" id="thumbs"></div><div style="font-size:12px;color:var(--mut);margin-top:6px" id="phNote">الصور بتتضغط تلقائيًا قبل الرفع.</div>
+<label>المحافظة</label><select id="i-gov" onchange="$('i-area').innerHTML=areaOpts(this.value,'اختار المنطقة')"></select><label>المنطقة</label><select id="i-area"><option value="">اختار المحافظة الأول</option></select><label>وصف</label><textarea id="i-desc" rows="3" maxlength="400"></textarea><label>صور المنتج (حتى 4)</label><div class="pick"><label><input type="file" accept="image/*" capture="environment" onchange="addPhotos(this)">التقاط بالكاميرا</label><label><input type="file" accept="image/*" multiple onchange="addPhotos(this)">اختيار من المعرض</label></div><div class="thumbs" id="thumbs"></div><div style="font-size:12px;color:var(--mut);margin-top:6px" id="phNote">الصور بتتضغط تلقائيًا قبل الرفع.</div>
 <button class="btn block" style="margin-top:16px" onclick="addItem()">نشر</button><button class="btn ghost block sm" style="margin-top:8px" onclick="closeModal('m-add')">إلغاء</button></div></div>
 
 <div class="modal-bg" id="m-wal"><div class="modal"><h2>المحفظة</h2><p style="font-size:34px;font-weight:700;margin:4px 0"><span id="w2">0</span> ج</p>
@@ -157,7 +159,41 @@ async function loadMe(){if(!TOKEN)return;try{ME=(await api('/api/me')).user;pain
 function catsRender(){$('cats').innerHTML=['الكل',...CFG.categories].map(c=>`<div class="cat ${c===cat?'on':''}" onclick="cat='${c}';catsRender();loadItems()">${c}</div>`).join('')}
 const src=u=>u&&u[0]==='/'?API+u:u;
 function card(i){return `<div class="card" onclick="openItem('${i.id}')"><div class="im" ${i.image?`style="background-image:url('${esc(src(i.image))}')"`:''}>${i.image?'':'<div class="ph" style="height:100%">'+esc(i.category)+'</div>'}<span class="chip">${esc(i.category)}</span></div><div class="bd"><h3>${esc(i.title)}</h3><div class="meta">${esc(i.location)} · ${esc(i.ownerName)} ${i.demo?'<span class="chip warn">نموذج</span>':i.ownerVerified?'<span class="chip ok">موثّق</span>':''}</div><div class="row"><div class="pr">${fmt(i.price)} <small>ج / يوم</small></div><button class="btn sm">احجز</button></div></div></div>`}
-async function loadItems(){try{const q=encodeURIComponent($('q').value.trim());const l=await api(`/api/items?category=${encodeURIComponent(cat)}&q=${q}`);$('grid').innerHTML=l.length?l.map(card).join(''):'<div class="empty" style="grid-column:1/-1">مفيش نتايج. جرّب كلمة تانية أو تصنيف تاني.</div>'}catch(e){$('grid').innerHTML=`<div class="empty" style="grid-column:1/-1">${esc(e.message)}</div>`}}
+const EG={
+"القاهرة":["مدينة نصر","مصر الجديدة","المعادي","التجمع الخامس","الرحاب","مدينتي","الشروق","العبور","وسط البلد","الزمالك","شبرا","حلوان","المقطم","عين شمس","المطرية","الزيتون","النزهة","السلام","المرج","دار السلام","البساتين","15 مايو","بدر","القاهرة الجديدة","أخرى"],
+"الجيزة":["الدقي","المهندسين","العجوزة","الهرم","فيصل","6 أكتوبر","الشيخ زايد","حدائق الأهرام","إمبابة","بولاق الدكرور","العمرانية","الوراق","البدرشين","الصف","العياط","أوسيم","كرداسة","أبو النمرس","أخرى"],
+"الإسكندرية":["سموحة","سيدي جابر","المنتزه","العجمي","المندرة","ميامي","سيدي بشر","العصافرة","محرم بك","كفر عبده","اللبان","الجمرك","برج العرب","أخرى"],
+"القليوبية":["بنها","شبرا الخيمة","القناطر الخيرية","قليوب","الخانكة","كفر شكر","طوخ","شبين القناطر","الخصوص","العبور","أخرى"],
+"الشرقية":["الزقازيق","العاشر من رمضان","بلبيس","منيا القمح","أبو حماد","فاقوس","ههيا","أبو كبير","ديرب نجم","الحسينية","أخرى"],
+"الدقهلية":["المنصورة","طلخا","ميت غمر","السنبلاوين","دكرنس","أجا","بلقاس","المنزلة","شربين","أخرى"],
+"البحيرة":["دمنهور","كفر الدوار","رشيد","إدكو","أبو حمص","كوم حمادة","الدلنجات","إيتاي البارود","وادي النطرون","أخرى"],
+"الغربية":["طنطا","المحلة الكبرى","كفر الزيات","زفتى","السنطة","بسيون","سمنود","قطور","أخرى"],
+"المنوفية":["شبين الكوم","منوف","السادات","أشمون","الباجور","قويسنا","بركة السبع","تلا","أخرى"],
+"كفر الشيخ":["كفر الشيخ","دسوق","بيلا","فوه","مطوبس","سيدي سالم","الحامول","بلطيم","أخرى"],
+"دمياط":["دمياط","دمياط الجديدة","رأس البر","فارسكور","كفر سعد","الزرقا","أخرى"],
+"بورسعيد":["بورفؤاد","الشرق","الضواحي","العرب","المناخ","الزهور","أخرى"],
+"الإسماعيلية":["الإسماعيلية","القنطرة","فايد","التل الكبير","أبو صوير","القصاصين","أخرى"],
+"السويس":["السويس","الأربعين","عتاقة","الجناين","فيصل","أخرى"],
+"شمال سيناء":["العريش","الشيخ زويد","رفح","بئر العبد","الحسنة","أخرى"],
+"جنوب سيناء":["شرم الشيخ","دهب","نويبع","طابا","الطور","سانت كاترين","أخرى"],
+"الفيوم":["الفيوم","سنورس","إطسا","طامية","إبشواي","يوسف الصديق","أخرى"],
+"بني سويف":["بني سويف","الواسطى","ناصر","إهناسيا","ببا","الفشن","سمسطا","أخرى"],
+"المنيا":["المنيا","ملوي","مغاغة","بني مزار","سمالوط","أبو قرقاص","العدوة","أخرى"],
+"أسيوط":["أسيوط","ديروط","القوصية","منفلوط","أبنوب","الغنايم","أبوتيج","أخرى"],
+"سوهاج":["سوهاج","أخميم","جرجا","طما","طهطا","المراغة","البلينا","أخرى"],
+"قنا":["قنا","نجع حمادي","قوص","دشنا","فرشوط","أبوتشت","أخرى"],
+"الأقصر":["الأقصر","إسنا","أرمنت","الطود","البياضية","أخرى"],
+"أسوان":["أسوان","كوم أمبو","إدفو","نصر النوبة","دراو","أبوسمبل","أخرى"],
+"البحر الأحمر":["الغردقة","سفاجا","القصير","مرسى علم","رأس غارب","الجونة","أخرى"],
+"الوادي الجديد":["الخارجة","الداخلة","الفرافرة","باريس","بلاط","أخرى"],
+"مطروح":["مرسى مطروح","العلمين","الحمام","الضبعة","سيوة","النجيلة","سيدي براني","أخرى"]
+};
+const GOVS=Object.keys(EG);
+function govOpts(first){return `<option value="">${first}</option>`+GOVS.map(g=>`<option>${g}</option>`).join('')}
+function areaOpts(g,first){return `<option value="">${first}</option>`+((EG[g]||[]).map(a=>`<option>${a}</option>`).join(''))}
+
+function initGeo(){$('f-gov').innerHTML=govOpts('كل المحافظات')}
+async function loadItems(){try{const q=encodeURIComponent($('q').value.trim());const l=await api(`/api/items?category=${encodeURIComponent(cat)}&q=${q}&gov=${encodeURIComponent($('f-gov').value)}&area=${encodeURIComponent($('f-area').value)}`);$('grid').innerHTML=l.length?l.map(card).join(''):'<div class="empty" style="grid-column:1/-1">مفيش نتايج. جرّب كلمة تانية أو تصنيف تاني.</div>'}catch(e){$('grid').innerHTML=`<div class="empty" style="grid-column:1/-1">${esc(e.message)}</div>`}}
 let CUR=null;
 async function openItem(id){try{const i=await api('/api/items/'+id);CUR=i;const t=new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});
  $('dbody').innerHTML=`${(i.images&&i.images.length?i.images:i.image?[i.image]:[]).length?`<img class="big" id="bigImg" src="${esc(src((i.images&&i.images.length?i.images:[i.image])[0]))}" alt="">`:''}${i.images&&i.images.length>1?`<div class="gal">${i.images.map((u,k)=>`<img src="${esc(src(u))}" class="${k?'':'on'}" onclick="$('bigImg').src=this.src;document.querySelectorAll('.gal img').forEach(x=>x.classList.remove('on'));this.classList.add('on')">`).join('')}</div>`:''}<h2 style="margin:14px 0 4px">${esc(i.title)}</h2><div style="color:var(--mut);font-size:14px">${esc(i.category)} · ${esc(i.location)} · ${esc(i.ownerName)} ${i.demo?'<span class="chip warn">نموذج</span>':i.ownerVerified?'<span class="chip ok">موثّق</span>':''}</div><p style="margin:12px 0">${esc(i.desc||'بدون وصف')}</p>
@@ -167,12 +203,12 @@ async function openItem(id){try{const i=await api('/api/items/'+id);CUR=i;const 
 function calc(){const d=Math.max(1,Math.min(30,+$('b-days').value||1));const rent=CUR.price*d;$('sum').innerHTML=`<div><span>إيجار ${d} يوم × ${fmt(CUR.price)}</span><span>${fmt(rent)} ج</span></div><div><span>تأمين (يرجع بعد التسليم)</span><span>${fmt(CUR.deposit)} ج</span></div><div class="t"><span>الإجمالي</span><span>${fmt(rent+CUR.deposit)} ج</span></div>`}
 function closeDrawer(){$('dbg').classList.remove('open');$('drawer').classList.remove('open')}
 async function book(){try{const d=await api('/api/bookings',{method:'POST',body:{itemId:CUR.id,start:$('b-start').value,days:+$('b-days').value}});ME.wallet=d.wallet;paintMe();closeDrawer();toast('تم الحجز. كود الحجز: '+d.booking.code);go('acct');acctTab('rented')}catch(e){toast(e.message);if(/اشحن/.test(e.message)){closeDrawer();openWallet()}}}
-function openAdd(){PHOTOS=[];paintThumbs();$('i-cat').innerHTML=CFG.categories.map(c=>`<option>${c}</option>`).join('');openModal('m-add')}
+function openAdd(){$('i-gov').innerHTML=govOpts('اختار المحافظة');$('i-area').innerHTML='<option value="">اختار المحافظة الأول</option>';PHOTOS=[];paintThumbs();$('i-cat').innerHTML=CFG.categories.map(c=>`<option>${c}</option>`).join('');openModal('m-add')}
 let PHOTOS=[];
 function paintThumbs(){$('thumbs').innerHTML=PHOTOS.map((p,k)=>`<div class="thumb ${k?'':'first'}" style="background-image:url(${p})"><button onclick="PHOTOS.splice(${k},1);paintThumbs()">×</button></div>`).join('');$('phNote').textContent=PHOTOS.length?PHOTOS.length+' من 4 صور':'الصور بتتضغط تلقائيًا قبل الرفع.'}
 function shrink(file,M=1100,LIM=380000){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const r=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.78,d=c.toDataURL('image/jpeg',q);while(d.length>LIM&&q>.3){q-=.08;d=c.toDataURL('image/jpeg',q)}d.length>LIM*1.05?no():ok(d)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
 async function addPhotos(inp){const fs=[...inp.files];inp.value='';for(const f of fs){if(PHOTOS.length>=4){toast('الحد الأقصى 4 صور');break}if(!/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type)&&f.type){toast('نوع الملف غير مدعوم');continue}if(f.size>25e6){toast('الصورة كبيرة جدًا');continue}try{PHOTOS.push(await shrink(f))}catch(e){toast('تعذر قراءة الصورة، جرّب صورة تانية')}}paintThumbs()}
-async function addItem(){try{await api('/api/items',{method:'POST',body:{title:$('i-title').value,category:$('i-cat').value,price:$('i-price').value,deposit:$('i-dep').value,location:$('i-loc').value,desc:$('i-desc').value,photos:PHOTOS}});closeModal('m-add');['i-title','i-price','i-loc','i-desc'].forEach(x=>$(x).value='');PHOTOS=[];paintThumbs();toast('تم نشر المنتج');loadItems();if(!$('v-acct').classList.contains('hide'))renderAcct()}catch(e){toast(e.message)}}
+async function addItem(){try{await api('/api/items',{method:'POST',body:{title:$('i-title').value,category:$('i-cat').value,price:$('i-price').value,deposit:$('i-dep').value,location:(!$('i-gov').value||!$('i-area').value)?'':$('i-gov').value+' - '+$('i-area').value,desc:$('i-desc').value,photos:PHOTOS}});closeModal('m-add');['i-title','i-price','i-loc','i-desc'].forEach(x=>$(x).value='');PHOTOS=[];paintThumbs();toast('تم نشر المنتج');loadItems();if(!$('v-acct').classList.contains('hide'))renderAcct()}catch(e){toast(e.message)}}
 function openWallet(){requireAuth(()=>{$('w2').textContent=fmt(ME.wallet);$('tl').textContent=CFG.testTopupLimit;const live=CFG.paymentMode==='live';$('testBox').classList.toggle('hide',live);$('liveBox').classList.toggle('hide',!live);openModal('m-wal')})}
 async function topup(n){try{const d=await api('/api/wallet/test-topup',{method:'POST',body:{amount:n}});ME.wallet=d.wallet;paintMe();$('w2').textContent=fmt(d.wallet);toast('تمت إضافة رصيد تجريبي');if(!$('v-acct').classList.contains('hide'))renderAcct()}catch(e){toast(e.message)}}
 async function paymob(){try{const d=await api('/api/wallet/paymob',{method:'POST',body:{amount:+$('pm-amt').value}});location.href=d.paymentUrl}catch(e){toast(e.message)}}
@@ -193,5 +229,5 @@ async function acctTab(t){tabNow=t;document.querySelectorAll('.tab').forEach(x=>
  if(t==='rented')b.innerHTML=window._mb.rented.length?window._mb.rented.map(x=>bk(x,false)).join(''):'<div class="empty">مفيش حجوزات لسه.</div>';
  if(t==='received')b.innerHTML=window._mb.received.length?window._mb.received.map(x=>bk(x,true)).join(''):'<div class="empty">مفيش طلبات على منتجاتك لسه.</div>';
  if(t==='tx'){const l=await api('/api/my/transactions');b.innerHTML=l.length?l.map(x=>`<div class="li"><div><b>${txn[x.type]||x.type}</b><br><small>${esc(x.note)} · ${new Date(x.at).toLocaleString('ar-EG')}</small></div><b style="color:${x.amount<0?'var(--bad)':'var(--ok)'}">${x.amount>0?'+':''}${fmt(x.amount)} ج</b></div>`).join(''):'<div class="empty">مفيش حركات.</div>'}}
-(async()=>{try{CFG=await api('/api/config');if(CFG.paymentMode==='live')$('bar').classList.add('hide')}catch(e){}catsRender();await loadMe();loadItems()})();
+initGeo();(async()=>{try{CFG=await api('/api/config');if(CFG.paymentMode==='live')$('bar').classList.add('hide')}catch(e){}catsRender();await loadMe();loadItems()})();
 </script></body></html>
