@@ -23,6 +23,20 @@ label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 table{width:100%;border-collapse:collapse}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mut);font-weight:600;background:var(--sand)}
 
+.fl{display:flex;gap:8px;margin-top:10px}.fl select{flex:1;min-width:0;padding:10px 8px;font-size:13px;border:1px solid var(--line,#e6dfd0);border-radius:12px;background:#fff;font:inherit;color:inherit}
+
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.rq{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:8px}
+.rqh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.rqh b{font-size:16px}
+.rqm{font-size:14px;color:var(--mut)}.rqn{font-size:14px;margin:0;color:var(--ink)}
+.rqf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;color:var(--mut)}
+.off{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;background:var(--sand);border-radius:12px;font-size:14px}
+
+.bths{display:flex;gap:6px}.bth{width:56px;height:56px;border-radius:10px;background:var(--line) center/cover}.pick{display:grid;gap:6px;max-height:180px;overflow:auto}.pk{display:flex!important;gap:8px;align-items:center;font-weight:400;font-size:14px;margin:0}.pk input{width:auto}
+
+.chip.tr{background:#E6EFE9;color:var(--g,#0F5C45)}
+.drawer video.big{width:100%;height:240px;object-fit:cover;border-radius:var(--r);background:#000}
+
 .hero{background:var(--pri);color:#fff;padding:70px 0 90px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;left:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(255,107,74,.25)}
 .hero .logo{color:#fff;margin-bottom:60px}.hero .logo i{background:var(--acc)}.hero h1{font-size:50px;line-height:1.2;max-width:640px;position:relative}.hero p{max-width:520px;margin:16px 0 28px;color:#cfe3da;font-size:18px;position:relative}
 form{display:flex;gap:8px;background:#fff;border-radius:16px;padding:8px;max-width:520px;position:relative}form input{border:0;flex:1;box-shadow:none!important;color:var(--ink)}
@@ -33,6 +47,7 @@ form{display:flex;gap:8px;background:#fff;border-radius:16px;padding:8px;max-wid
 </style></head><body>
 <section class="hero"><div class="wrap"><div class="logo"><i>E</i><span>E3AR<b>.</b></span></div><h1>اللي مركون عندك ممكن يدفعلك كل شهر.</h1><p>اعرض الكاميرا أو الجهاز أو الأداة للإيجار على E3AR، وإنت اللي بتحدد السعر والتأمين. سيب رقمك ونكلمك أول ما نفتح للمُلّاك.</p>
 <form onsubmit="join(event)"><input id="phone" inputmode="numeric" maxlength="11" placeholder="رقم موبايلك 01xxxxxxxxx" required><button class="btn acc">سجّلني في القائمة</button></form><div id="msg"></div></div></section>
-<div class="wrap"><div class="cards"><div class="c"><h3>إنت اللي بتسعّر</h3><p>حدد سعر اليوم والتأمين المسترد لكل منتج.</p></div><div class="c"><h3>فلوسك مضمونة</h3><p>المبلغ بيتحجز في المحفظة وبيوصلك بعد ما تأكد الاستلام.</p></div><div class="c"><h3>تحكم كامل</h3><p>تقدر تلغي أو ترفض حجز وتشوف كل حركة في حسابك.</p></div></div>
-<div class="how"><h2 style="margin-bottom:14px">إزاي بتشتغل</h2><ol style="padding-right:20px"><li><b>اعمل حساب</b> برقم موبايلك.</li><li><b>أضف منتجك</b> بالسعر والتأمين والمنطقة.</li><li><b>استقبل الحجز</b> وسلّم المنتج للمستأجر.</li><li><b>أكد الاستلام</b> بعد الرجوع، ويوصلك الإيجار بعد خصم عمولة المنصة.</li></ol><a class="btn" href="index.html" style="margin-top:12px">جرّب المنصة (نسخة تجريبية)</a></div></div>
+<div class="wrap"><div class="cards"><div class="c"><h3>إنت اللي بتسعّر</h3><p>حدد سعر اليوم والتأمين المسترد لكل منتج.</p></div><div class="c"><h3>إحنا بنسهّلك العرض</h3><p>انشر منتجك في دقيقة، والحجز بالتاريخ والتسليم بكود QR بيتنظموا من المنصة. الرصيد في النسخة الحالية تجريبي.</p></div><div class="c"><h3>تحكم كامل</h3><p>تقدر تلغي أو ترفض حجز وتشوف كل حركة في حسابك.</p></div></div>
+<div class="how"><h2 style="margin-bottom:14px">إزاي بتشتغل</h2><ol style="padding-right:20px"><li><b>اعمل حساب</b> برقم موبايلك.</li><li><b>أضف منتجك</b> بالسعر والتأمين والمنطقة.</li><li><b>استقبل الحجز</b> وسلّم المنتج للمستأجر.</li><li><b>أكد الرجوع</b> بعد ما المنتج يرجع، والحجز بيتقفل في حسابك. الرصيد حاليًا تجريبي وليس أموالًا حقيقية.</li></ol><a class="btn" href="index.html" style="margin-top:12px">جرّب المنصة (نسخة تجريبية)</a></div></div>
+<footer style="border-top:1px solid var(--line)"><div class="wrap" style="padding:20px 0;color:var(--mut);font-size:14px;display:flex;gap:18px"><a href="index.html" style="cursor:pointer">المنصة</a><a href="privacy.html" style="cursor:pointer">الخصوصية والشروط</a></div></footer>
 <script>async function join(e){e.preventDefault();const m=document.getElementById('msg');m.textContent='جاري التسجيل...';try{const r=await fetch('https://e3ar-backend-production.up.railway.app/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:document.getElementById('phone').value.trim()})});const d=await r.json();m.textContent=r.ok?'تم تسجيل رقمك. هنتواصل معاك لما نفتح للمُلّاك.':(d.error||'حصل خطأ')}catch(x){m.textContent='السيرفر مش متاح دلوقتي، جرّب بعد شوية.'}}</script></body></html>
