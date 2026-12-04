@@ -1,9 +1,38 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E3AR - أجر أي حاجة</title><style>*{font-family:sans-serif}body{background:#0B0B10;color:#fff;text-align:center;padding:40px 20px}h1{font-size:48px}h1 span{color:#FFD500}input{padding:16px;border-radius:50px;border:1px solid #333;background:#1a1a24;color:#fff;width:280px}button{background:#FFD500;padding:16px 28px;border-radius:50px;border:0;font-weight:900;cursor:pointer}</style></head><body>
-<div style="background:#FFD500;color:#000;display:inline-block;padding:6px 14px;border-radius:50px;font-weight:900">🔥 قريبا في مصر</div>
-<h1>عندك حاجة مركونة؟<br><span>خليها تجيبلك فلوس</span></h1>
-<p style="color:#aaa">كاميرا، بلايستيشن، عربية، دريل.. اعرضها واكسب كل شهر</p>
-<form onsubmit="join(event)"><input id="phone" placeholder="رقم موبايلك 01xxxxxxxxx" required><button>سجلني كأول مالك 🚀</button></form>
-<p id="msg" style="color:#4ade80"></p>
-<div style="display:flex;gap:12px;justify-content:center;margin-top:30px"><div style="background:#15151f;padding:20px;border-radius:18px">📸 كاميرا<br><b>350ج / يوم</b></div><div style="background:#15151f;padding:20px;border-radius:18px">🎮 PS5<br><b>400ج / يوم</b></div><div style="background:#15151f;padding:20px;border-radius:18px">🚗 عربية<br><b>900ج / يوم</b></div></div>
-<script>function join(e){e.preventDefault();document.getElementById('msg').innerText='✅ تم تسجيلك! انت من اول 100 مالك';}</script>
-</body></html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E3AR | اكسب من اللي مركون عندك</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#FAF7F2;--ink:#10231C;--mut:#5E6F67;--line:#E4DCCB;--sand:#EFE8DB;--pri:#0E5A45;--pri2:#0A4535;--acc:#FF6B4A;--card:#fff;--ok:#16794F;--bad:#C2410C;--r:18px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pri);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--pri2)}.btn:disabled{opacity:.5;cursor:default}
+.btn.acc{background:var(--acc)}.btn.acc:hover{background:#ea5836}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:var(--sand)}
+.btn.sm{padding:7px 14px;font-size:14px;border-radius:10px}.btn.block{width:100%}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #f1c9b5}
+input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(14,90,69,.12)}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.logo{font-weight:800;font-size:24px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--pri);display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.logo b{color:var(--acc)}
+.chip{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--sand);color:var(--mut);font-weight:600}
+.chip.ok{background:#DDF3E8;color:var(--ok)}.chip.warn{background:#FFE9D8;color:var(--bad)}.chip.pri{background:#DCEBE5;color:var(--pri)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.25s;z-index:200;max-width:90vw;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+table{width:100%;border-collapse:collapse}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mut);font-weight:600;background:var(--sand)}
+
+.hero{background:var(--pri);color:#fff;padding:70px 0 90px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;left:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(255,107,74,.25)}
+.hero .logo{color:#fff;margin-bottom:60px}.hero .logo i{background:var(--acc)}.hero h1{font-size:50px;line-height:1.2;max-width:640px;position:relative}.hero p{max-width:520px;margin:16px 0 28px;color:#cfe3da;font-size:18px;position:relative}
+form{display:flex;gap:8px;background:#fff;border-radius:16px;padding:8px;max-width:520px;position:relative}form input{border:0;flex:1;box-shadow:none!important;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-44px;position:relative}.c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.c h3{margin-bottom:6px}.c p{color:var(--mut);font-size:14px}
+.how{padding:50px 0;max-width:640px}.how li{margin:0 0 14px 0;color:var(--mut)}.how b{color:var(--ink)}
+#msg{margin-top:12px;font-weight:600;position:relative}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.hero h1{font-size:34px}form{flex-direction:column}}
+</style></head><body>
+<section class="hero"><div class="wrap"><div class="logo"><i>E</i><span>E3AR<b>.</b></span></div><h1>اللي مركون عندك ممكن يدفعلك كل شهر.</h1><p>اعرض الكاميرا أو الجهاز أو الأداة للإيجار على E3AR، وإنت اللي بتحدد السعر والتأمين. سيب رقمك ونكلمك أول ما نفتح للمُلّاك.</p>
+<form onsubmit="join(event)"><input id="phone" inputmode="numeric" maxlength="11" placeholder="رقم موبايلك 01xxxxxxxxx" required><button class="btn acc">سجّلني في القائمة</button></form><div id="msg"></div></div></section>
+<div class="wrap"><div class="cards"><div class="c"><h3>إنت اللي بتسعّر</h3><p>حدد سعر اليوم والتأمين المسترد لكل منتج.</p></div><div class="c"><h3>فلوسك مضمونة</h3><p>المبلغ بيتحجز في المحفظة وبيوصلك بعد ما تأكد الاستلام.</p></div><div class="c"><h3>تحكم كامل</h3><p>تقدر تلغي أو ترفض حجز وتشوف كل حركة في حسابك.</p></div></div>
+<div class="how"><h2 style="margin-bottom:14px">إزاي بتشتغل</h2><ol style="padding-right:20px"><li><b>اعمل حساب</b> برقم موبايلك.</li><li><b>أضف منتجك</b> بالسعر والتأمين والمنطقة.</li><li><b>استقبل الحجز</b> وسلّم المنتج للمستأجر.</li><li><b>أكد الاستلام</b> بعد الرجوع، ويوصلك الإيجار بعد خصم عمولة المنصة.</li></ol><a class="btn" href="index.html" style="margin-top:12px">جرّب المنصة (نسخة تجريبية)</a></div></div>
+<script>async function join(e){e.preventDefault();const m=document.getElementById('msg');m.textContent='جاري التسجيل...';try{const r=await fetch('https://e3ar-backend-production.up.railway.app/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:document.getElementById('phone').value.trim()})});const d=await r.json();m.textContent=r.ok?'تم تسجيل رقمك. هنتواصل معاك لما نفتح للمُلّاك.':(d.error||'حصل خطأ')}catch(x){m.textContent='السيرفر مش متاح دلوقتي، جرّب بعد شوية.'}}</script></body></html>
