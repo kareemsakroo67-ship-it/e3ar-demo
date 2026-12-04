@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E3AR | الخصوصية والشروط</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#FAF7F2;--ink:#10231C;--mut:#5E6F67;--line:#E4DCCB;--sand:#EFE8DB;--pri:#0E5A45;--pri2:#0A4535;--acc:#FF6B4A;--card:#fff;--ok:#16794F;--bad:#C2410C;--r:18px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pri);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--pri2)}.btn:disabled{opacity:.5;cursor:default}
+.btn.acc{background:var(--acc)}.btn.acc:hover{background:#ea5836}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:var(--sand)}
+.btn.sm{padding:7px 14px;font-size:14px;border-radius:10px}.btn.block{width:100%}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #f1c9b5}
+input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(14,90,69,.12)}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.logo{font-weight:800;font-size:24px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--pri);display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.logo b{color:var(--acc)}
+.chip{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--sand);color:var(--mut);font-weight:600}
+.chip.ok{background:#DDF3E8;color:var(--ok)}.chip.warn{background:#FFE9D8;color:var(--bad)}.chip.pri{background:#DCEBE5;color:var(--pri)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.25s;z-index:200;max-width:90vw;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+table{width:100%;border-collapse:collapse}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mut);font-weight:600;background:var(--sand)}
+
+.fl{display:flex;gap:8px;margin-top:10px}.fl select{flex:1;min-width:0;padding:10px 8px;font-size:13px;border:1px solid var(--line,#e6dfd0);border-radius:12px;background:#fff;font:inherit;color:inherit}
+
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.rq{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:8px}
+.rqh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.rqh b{font-size:16px}
+.rqm{font-size:14px;color:var(--mut)}.rqn{font-size:14px;margin:0;color:var(--ink)}
+.rqf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;color:var(--mut)}
+.off{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;background:var(--sand);border-radius:12px;font-size:14px}
+
+.bths{display:flex;gap:6px}.bth{width:56px;height:56px;border-radius:10px;background:var(--line) center/cover}.pick{display:grid;gap:6px;max-height:180px;overflow:auto}.pk{display:flex!important;gap:8px;align-items:center;font-weight:400;font-size:14px;margin:0}.pk input{width:auto}
+
+.chip.tr{background:#E6EFE9;color:var(--g,#0F5C45)}
+.drawer video.big{width:100%;height:240px;object-fit:cover;border-radius:var(--r);background:#000}
+
+.page{max-width:760px;padding:40px 0 60px}.page h1{font-size:32px;margin-bottom:8px}.page h2{font-size:20px;margin:32px 0 10px}.page p,.page li{color:var(--mut);font-size:15px;line-height:1.9}.page ul{padding-right:20px;margin:8px 0}
+.note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:14px;color:var(--mut);margin-top:18px}
+nav.top{border-bottom:1px solid var(--line)}
+</style></head><body>
+<nav class="top"><div class="wrap"><a class="logo" href="index.html"><i>E</i><span>E3AR<b>.</b></span></a><div class="sp"></div><a class="btn ghost sm" href="index.html">رجوع للمنصة</a></div></nav>
+<main class="wrap page">
+<h1>الخصوصية والشروط</h1>
+<div class="note">دي صفحة ملخص بلغة بسيطة لإزاي المنصة بتشتغل فعلًا دلوقتي. مش استشارة قانونية، ومش بديل عن نص قانوني رسمي.</div>
+
+<h2>إيه البيانات اللي بنجمّعها؟</h2>
+<ul>
+<li>رقم الموبايل اللي بتعمل بيه حسابك.</li>
+<li>بيانات المنتجات اللي بتعرضها: العنوان، الوصف، الصور، السعر، التأمين، والمنطقة.</li>
+<li>سجلات الحجوزات: التواريخ، المبالغ، وحالة كل حجز.</li>
+<li>صور البطاقة (اختياري) لو حبيت توثّق حسابك.</li>
+</ul>
+<p>رقم موبايلك مبيظهرش لأي مستخدم تاني، ومفيش بيانات خاصة بتتعرض في الصفحات العامة.</p>
+
+<h2>صور البطاقة</h2>
+<ul>
+<li>توثيق الحساب اختياري تمامًا.</li>
+<li>الصور بتتخزن بشكل خاص ومبيشوفهاش حد غير الإدارة وقت المراجعة.</li>
+<li>بتتمسح فورًا بعد القبول أو الرفض.</li>
+<li>لو الطلب متراجعش، الصور بتتمسح تلقائيًا بعد 14 يوم.</li>
+<li>مبنخزنش رقم البطاقة نهائيًا.</li>
+</ul>
+
+<h2>صور حالة المنتج</h2>
+<ul>
+<li>صور الحالة اللي بتتاخد وقت الاستلام والرجوع بيقدر يشوفها طرفا الحجز بس (المالك والمستأجر).</li>
+<li>بتتمسح بعد 30 يوم من قفل الحجز.</li>
+</ul>
+
+<h2>الدفع والمحفظة</h2>
+<p>النسخة الحالية تجريبية بالكامل. الرصيد والشحن والخصم محاكاة لطريقة الشغل، ومفيش أي فلوس حقيقية بتتدفع أو بتتحصل. لو الدفع الحقيقي اتفعّل في المستقبل هيتم الإعلان عنه بوضوح قبلها.</p>
+
+<h2>قواعد الحجز والاسترداد</h2>
+<ul>
+<li>المستأجر يقدر يلغي قبل يوم بداية الحجز، وبيرجعله المبلغ كله (إيجار + تأمين).</li>
+<li>المالك يقدر يلغي في أي وقت، والمستأجر بيرجعله المبلغ كله.</li>
+<li>بعد الاستلام، المبلغ المحجوز مبيتحررش غير لما المالك يأكد الرجوع، إما بمسح كود QR أو بزر التأكيد اليدوي.</li>
+<li>عند قفل الحجز: عمولة المنصة (15%) بتتخصم من مبلغ الإيجار، والتأمين بيرجع كامل للمستأجر.</li>
+<li>مفيش خصم تلقائي من التأمين في حالة تلف؛ أي خلاف بيتراجع يدويًا من الإدارة.</li>
+</ul>
+
+<h2>تواصل</h2>
+<p>لو عندك سؤال عن بياناتك أو عايز تمسح حسابك، كلم الإدارة من صفحة حسابك داخل المنصة.</p>
+</main>
+<footer style="border-top:1px solid var(--line)"><div class="wrap" style="padding:20px 0;color:var(--mut);font-size:13px">E3AR · نسخة تجريبية للعرض. لا يتم تحصيل أموال حقيقية حاليًا.</div></footer>
+</body></html>
